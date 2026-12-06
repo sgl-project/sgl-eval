@@ -245,9 +245,9 @@ def _load_task(path: Path, task: str, num_examples: Optional[int]) -> List[Examp
 
 
 def _make_sample_fn(sampler: ChatCompletionSampler, gen: GenConfig, prompt_yaml: Path):
-    def sample_fn(ex: Example, _rep_idx: int) -> Sample:
+    def sample_fn(ex: Example, rep_idx: int) -> Sample:
         text = render_prompt(prompt_yaml, problem="", question=ex.inputs["question"])
-        return sampler([{"role": "user", "content": text}], gen)
+        return sampler([{"role": "user", "content": text}], gen.for_repeat(rep_idx))
 
     return sample_fn
 

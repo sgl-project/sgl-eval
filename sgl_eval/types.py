@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Dict, List, Optional
 
 Message = Dict[str, Any]
@@ -29,6 +29,14 @@ class GenConfig:
     extra_body: Optional[Dict[str, Any]] = None
     seed: Optional[int] = None
     system_message: Optional[str] = None
+
+    def for_repeat(self, rep_idx: int) -> "GenConfig":
+        """Repeat i samples with seed + i, as NS's num_random_seeds runs do
+        (seeds starting_seed .. starting_seed + N - 1); one shared seed would
+        score the same sample n_repeats times."""
+        if self.seed is None:
+            return self
+        return replace(self, seed=self.seed + rep_idx)
 
 
 @dataclass

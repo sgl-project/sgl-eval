@@ -43,10 +43,10 @@ def _score_via_eval_mcq(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 def make_sample_fn(sampler: ChatCompletionSampler, gen: GenConfig, prompt_yaml: Path) -> SampleFn:
     image_position = prompt_media_config(prompt_yaml)["image_position"]
 
-    def sample_fn(ex: Example, _rep_idx: int) -> Sample:
+    def sample_fn(ex: Example, rep_idx: int) -> Sample:
         prompt_text = render_prompt(prompt_yaml, problem=ex.inputs["problem"])
         content = build_user_content(prompt_text, ex.media, image_position=image_position)
-        return sampler([{"role": "user", "content": content}], gen)
+        return sampler([{"role": "user", "content": content}], gen.for_repeat(rep_idx))
 
     return sample_fn
 
