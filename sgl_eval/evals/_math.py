@@ -33,9 +33,9 @@ def _eval_single_sync(evaluator: MathEvaluator, data_point: Dict[str, Any]) -> D
 
 
 def make_sample_fn(sampler: ChatCompletionSampler, gen: GenConfig, prompt_yaml: Path) -> SampleFn:
-    def sample_fn(ex: Example, _rep_idx: int) -> Sample:
+    def sample_fn(ex: Example, rep_idx: int) -> Sample:
         prompt = render_math_prompt(prompt_yaml, ex.inputs["problem"])
-        return sampler([{"role": "user", "content": prompt}], gen)
+        return sampler([{"role": "user", "content": prompt}], gen.for_repeat(rep_idx))
 
     return sample_fn
 

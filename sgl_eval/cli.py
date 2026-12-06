@@ -76,8 +76,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--seed",
         type=int,
         default=None,
-        help="sampling seed sent to the server (unset by default; NeMo-Skills "
-        "sends 0, so pass --seed 0 to match its runs)",
+        help="sampling seed sent to the server; repeat i sends seed + i (unset by "
+        "default; NeMo-Skills starts at 0, so pass --seed 0 to match its runs)",
     )
     p_run.add_argument(
         "--thinking",

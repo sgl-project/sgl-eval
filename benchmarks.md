@@ -34,7 +34,7 @@ them.
 Three knobs differ.
 
 **`seed`**: NS sends `seed=0`, sgl-eval sends none unless asked. Add `--seed 0`
-to match. It has no effect at `temperature=0`.
+to match. Like NS, repeat i sends seed + i. It has no effect at `temperature=0`.
 
 **`prompt_config`**: each benchmark uses upstream's default -- the one its
 vendored `dataset/<name>/__init__.py` names in `GENERATION_ARGS`. An NS run
