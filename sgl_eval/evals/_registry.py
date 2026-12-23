@@ -15,6 +15,7 @@ concurrency limits requests rather than tokens.
 from __future__ import annotations
 
 import importlib
+import os
 from typing import Any, Callable, Dict, Tuple
 
 from sgl_eval.evals._loader import load_bundled, load_via_prepare
@@ -32,6 +33,8 @@ from sgl_eval.types import GenConfig
 _MMLU_ARCHIVE_REVISION = "c30699e8356da336a370243923dbaf21066bb9fe"
 # Git LFS object digest for data.tar at the pinned Hugging Face revision.
 _MMLU_ARCHIVE_SHA256 = "bec563ba4bac1d6aaf04141cd7d1605d7a5ca833e38f994051e818489592989b"
+# Honour the standard HF mirror setting (e.g. HF_ENDPOINT=https://hf-mirror.com).
+_HF_ENDPOINT = os.environ.get("HF_ENDPOINT", "https://huggingface.co").rstrip("/")
 
 _TABLE = [
     {
@@ -73,7 +76,7 @@ _TABLE = [
         # `cais` is the Center for AI Safety, the MMLU authors' own org -- this
         # is the same archive served first-party, not a third-party mirror of it.
         "archive_url": (
-            f"https://huggingface.co/datasets/cais/mmlu/resolve/{_MMLU_ARCHIVE_REVISION}/data.tar"
+            f"{_HF_ENDPOINT}/datasets/cais/mmlu/resolve/{_MMLU_ARCHIVE_REVISION}/data.tar"
         ),
         "archive_sha256": _MMLU_ARCHIVE_SHA256,
         "thinking": False,
